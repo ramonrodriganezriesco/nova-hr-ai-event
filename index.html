@@ -62,29 +62,78 @@
 
   .badge .material-icons { font-size: 16px; }
 
-  /* HERO */
-  header.hero {
-    position: relative;
-    padding: 96px 0 72px;
-    background: radial-gradient(900px 600px at 0% -5%, rgba(14,176,164,.16), transparent 60%);
+  /* TOP NAV */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(9, 14, 18, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(255,255,255,0.08);
   }
 
-  .hero-logo {
+  .topnav .wrap {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 56px;
+    justify-content: space-between;
+    padding: 14px 24px;
   }
 
-  .hero-logo .brand-text {
+  .topnav-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .topnav-brand .brand-text {
     font-family: 'DM Sans', sans-serif;
     font-weight: 700;
-    font-size: 18px;
+    font-size: 16px;
     letter-spacing: -0.01em;
   }
 
-  .hero-logo .material-icons { color: var(--nova-accent); font-size: 22px; }
+  .topnav-brand .material-icons { color: var(--nova-accent); font-size: 20px; }
+
+  .topnav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .topnav-links a {
+    color: var(--nova-text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.15s ease;
+  }
+
+  .topnav-links a:hover { color: var(--nova-text-primary); }
+
+  .topnav-cta {
+    display: inline-flex;
+    align-items: center;
+    background: var(--nova-accent);
+    color: #06110F;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  @media (max-width: 720px) {
+    .topnav-links a { display: none; }
+  }
+
+  /* HERO */
+  header.hero {
+    position: relative;
+    padding: 64px 0 72px;
+    background: radial-gradient(900px 600px at 0% -5%, rgba(14,176,164,.16), transparent 60%);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
 
   .hero h1 {
     font-weight: 700;
@@ -147,6 +196,7 @@
   /* SECTION SHARED */
   section { padding: 72px 0; }
   section.divider { border-top: 1px solid rgba(255,255,255,0.08); }
+  section[id] { scroll-margin-top: 72px; }
 
   .eyebrow {
     color: var(--nova-accent);
@@ -326,13 +376,23 @@
 </head>
 <body>
 
-<header class="hero">
+<nav class="topnav">
   <div class="wrap">
-    <div class="hero-logo">
+    <div class="topnav-brand">
       <span class="material-icons">hub</span>
       <span class="brand-text">Nova</span>
     </div>
+    <div class="topnav-links">
+      <a href="#agenda">Agenda</a>
+      <a href="#formato">Formato</a>
+      <a href="#sitio">Sitio</a>
+      <a href="#rsvp" class="topnav-cta">Confirmar</a>
+    </div>
+  </div>
+</nav>
 
+<header class="hero">
+  <div class="wrap">
     <div class="badge"><span class="material-icons">groups</span>Evento privado para directores de RRHH</div>
 
     <h1>IA en HR:<br><em>hype</em> vs. impacto</h1>
@@ -379,7 +439,7 @@
   </div>
 </section>
 
-<section class="divider">
+<section class="divider" id="agenda">
   <div class="wrap">
     <div class="eyebrow">De qué vamos a hablar</div>
     <h2 class="section-title">Seis áreas donde la IA ya está entrando en RRHH</h2>
@@ -420,7 +480,7 @@
   </div>
 </section>
 
-<section class="divider">
+<section class="divider" id="formato">
   <div class="wrap">
     <div class="eyebrow">El formato</div>
     <h2 class="section-title">Empezamos con datos. Seguimos con vuestra experiencia.</h2>
@@ -446,7 +506,7 @@
   </div>
 </section>
 
-<section class="divider">
+<section class="divider" id="sitio">
   <div class="wrap">
     <div class="venue-grid">
       <div class="venue-copy">
