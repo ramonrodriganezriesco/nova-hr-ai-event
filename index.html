@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA en HR: hype vs. impacto — Nova House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<style>
+  :root {
+    --nova-accent: #0EB0A4;
+    --nova-bg-primary: #090E12;
+    --nova-bg-secondary: #131C24;
+    --nova-text-primary: #FFFFFF;
+    --nova-text-secondary: rgba(255, 255, 255, 0.7);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--nova-bg-primary);
+    color: var(--nova-text-primary);
+    font-family: 'Open Sans', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { border-radius: 8px; background: var(--nova-bg-primary); }
+  ::-webkit-scrollbar-thumb { border-radius: 8px; border: 4px solid; background: var(--nova-bg-secondary); }
+
+  h1, h2, h3 {
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.15;
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(14, 176, 164, 0.12);
+    border: 1px solid rgba(14, 176, 164, 0.35);
+    color: var(--nova-accent);
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 100px;
+  }
+
+  .badge .material-icons { font-size: 16px; }
+
+  /* HERO */
+  header.hero {
+    position: relative;
+    padding: 96px 0 72px;
+    background: radial-gradient(900px 600px at 0% -5%, rgba(14,176,164,.16), transparent 60%);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .hero-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 56px;
+  }
+
+  .hero-logo span {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-logo .material-icons { color: var(--nova-accent); font-size: 22px; }
+
+  .hero h1 {
+    font-weight: 700;
+    font-size: 58px;
+    letter-spacing: -0.02em;
+    max-width: 780px;
+    margin: 22px 0 24px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--nova-accent);
+  }
+
+  .hero p.lead {
+    font-size: 19px;
+    color: var(--nova-text-secondary);
+    max-width: 600px;
+    margin-bottom: 40px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-bottom: 40px;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .hero-meta-item .material-icons { color: var(--nova-accent); font-size: 20px; }
+  .hero-meta-item span.sub { display: block; font-weight: 400; color: var(--nova-text-secondary); font-size: 13px; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--nova-accent);
+    color: #06110F;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 15px 26px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 8px 24px rgba(14,176,164,0.18);
+  }
+
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(14,176,164,0.28); }
+  .btn-primary .material-icons { font-size: 18px; }
+
+  /* SECTION SHARED */
+  section { padding: 72px 0; }
+  section.divider { border-top: 1px solid rgba(255,255,255,0.08); }
+
+  .eyebrow {
+    color: var(--nova-accent);
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-weight: 700;
+    font-size: 34px;
+    max-width: 620px;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    color: var(--nova-text-secondary);
+    font-size: 17px;
+    max-width: 580px;
+    margin-bottom: 48px;
+  }
+
+  /* PREMISE */
+  .premise-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .premise-card {
+    background: var(--nova-bg-secondary);
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .premise-card .material-icons { color: var(--nova-accent); font-size: 32px; margin-bottom: 16px; }
+  .premise-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  .premise-card p { color: var(--nova-text-secondary); font-size: 15px; }
+
+  /* AGENDA */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .topic-card {
+    background: var(--nova-bg-secondary);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 26px;
+  }
+
+  .topic-card .num {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--nova-accent);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .topic-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .topic-card p { color: var(--nova-text-secondary); font-size: 14px; }
+
+  /* FORMAT STRIP */
+  .format-strip {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .format-item { flex: 1; min-width: 220px; }
+  .format-item .material-icons { color: var(--nova-accent); font-size: 26px; margin-bottom: 12px; }
+  .format-item h4 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .format-item p { color: var(--nova-text-secondary); font-size: 14px; }
+
+  /* VENUE */
+  .venue-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .venue-copy h2 { font-size: 30px; font-weight: 700; margin-bottom: 16px; }
+  .venue-copy p.quote {
+    font-style: italic;
+    color: var(--nova-text-secondary);
+    font-size: 16px;
+    margin-bottom: 24px;
+    border-left: 2px solid var(--nova-accent);
+    padding-left: 16px;
+  }
+
+  .venue-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .venue-detail .material-icons { color: var(--nova-accent); font-size: 20px; margin-top: 2px; }
+  .venue-detail strong { display: block; font-size: 15px; font-weight: 600; }
+  .venue-detail span { color: var(--nova-text-secondary); font-size: 14px; }
+
+  .venue-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .venue-photos img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+
+  .venue-photos img:first-child {
+    grid-column: 1 / -1;
+    height: 220px;
+  }
+
+  /* CTA */
+  .cta-box {
+    background: var(--nova-bg-secondary);
+    border: 1px solid rgba(14,176,164,0.3);
+    border-radius: 20px;
+    padding: 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(600px 300px at 50% -20%, rgba(14,176,164,.18), transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-box h2 { font-size: 30px; font-weight: 700; margin-bottom: 14px; position: relative; }
+  .cta-box p { color: var(--nova-text-secondary); font-size: 16px; margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; position: relative; }
+  .cta-box .btn-primary { position: relative; }
+  .cta-note { margin-top: 20px; font-size: 13px; color: var(--nova-text-secondary); position: relative; }
+
+  footer {
+    padding: 40px 0 56px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer .foot-logo { display: flex; align-items: center; gap: 8px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15px; }
+  footer .foot-logo .material-icons { color: var(--nova-accent); font-size: 18px; }
+  footer p { color: var(--nova-text-secondary); font-size: 13px; }
+
+  @media (max-width: 860px) {
+    .hero h1 { font-size: 38px; }
+    .premise-grid, .topics-grid, .venue-grid { grid-template-columns: 1fr; }
+    .format-strip { flex-direction: column; gap: 24px; }
+    .cta-box { padding: 36px 24px; }
+    .venue-photos { order: -1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-logo">
+      <span class="material-icons">hub</span>
+      <span>Nova</span>
+    </div>
+
+    <div class="badge"><span class="material-icons">groups</span>Evento privado para directores de RRHH</div>
+
+    <h1>IA en HR:<br><em>hype</em> vs. impacto</h1>
+
+    <p class="lead">Una tarde con directores de Recursos Humanos de Madrid para separar el grano de la paja: qué está funcionando ya con IA en RRHH, y qué es solo ruido.</p>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="material-icons">event</span>
+        <div>Miércoles 8 de julio<span class="sub">19:00h</span></div>
+      </div>
+      <div class="hero-meta-item">
+        <span class="material-icons">location_on</span>
+        <div>Nova House, Madrid<span class="sub">C/ de Aranjuez, 2 · Tetuán</span></div>
+      </div>
+      <div class="hero-meta-item">
+        <span class="material-icons">restaurant</span>
+        <div>Cena y bebidas<span class="sub">Formato cerrado, aforo limitado</span></div>
+      </div>
+    </div>
+
+    <a href="#rsvp" class="btn-primary">Confirmar asistencia<span class="material-icons">arrow_forward</span></a>
+  </div>
+</header>
+
+<section class="divider">
+  <div class="wrap">
+    <div class="eyebrow">La premisa</div>
+    <h2 class="section-title">Todo el mundo habla de IA en RRHH. Casi nadie mide el impacto.</h2>
+    <p class="section-sub">Nos juntamos un grupo reducido de directores de RRHH para comparar notas, sin marketing de por medio: qué casos de uso ya están dando resultados reales, y cuáles siguen siendo promesa.</p>
+
+    <div class="premise-grid">
+      <div class="premise-card">
+        <span class="material-icons">bolt</span>
+        <h3>El hype</h3>
+        <p>Cada semana sale una herramienta nueva que promete "revolucionar" RRHH. La mayoría no sobrevive al primer trimestre de uso real.</p>
+      </div>
+      <div class="premise-card">
+        <span class="material-icons">insights</span>
+        <h3>El impacto</h3>
+        <p>Hay áreas concretas donde la IA ya está cambiando cómo trabajan los equipos de RRHH, con datos que lo demuestran. De eso queremos hablar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="divider">
+  <div class="wrap">
+    <div class="eyebrow">De qué vamos a hablar</div>
+    <h2 class="section-title">Seis áreas donde la IA ya está entrando en RRHH</h2>
+    <p class="section-sub">El punto de partida son los casos reales que estamos viendo hoy en nuestros propios clientes. La conversación la construimos entre todos los asistentes.</p>
+
+    <div class="topics-grid">
+      <div class="topic-card">
+        <span class="num">01</span>
+        <h3>Sourcing de candidatos</h3>
+        <p>Identificar y priorizar talento cualificado antes de que llegue a competir por él.</p>
+      </div>
+      <div class="topic-card">
+        <span class="num">02</span>
+        <h3>Procesamiento de candidaturas</h3>
+        <p>Cribar, puntuar y avanzar candidaturas sin que el volumen ahogue al equipo.</p>
+      </div>
+      <div class="topic-card">
+        <span class="num">03</span>
+        <h3>Recruiting end-to-end</h3>
+        <p>De la búsqueda al cierre: dónde está madura la automatización y dónde no.</p>
+      </div>
+      <div class="topic-card">
+        <span class="num">04</span>
+        <h3>Performance management</h3>
+        <p>Evaluación continua y feedback asistido por IA, más allá de la revisión anual.</p>
+      </div>
+      <div class="topic-card">
+        <span class="num">05</span>
+        <h3>L&amp;D</h3>
+        <p>Formación personalizada a escala, sin perder el criterio humano en el diseño.</p>
+      </div>
+      <div class="topic-card">
+        <span class="num">06</span>
+        <h3>Automatización de procesos</h3>
+        <p>Onboarding, documentación y tareas repetitivas que ya no deberían ocupar tiempo de nadie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="divider">
+  <div class="wrap">
+    <div class="eyebrow">El formato</div>
+    <h2 class="section-title">Conversación cercana, no ponencia</h2>
+
+    <div class="format-strip">
+      <div class="format-item">
+        <span class="material-icons">forum</span>
+        <h4>Mesa redonda</h4>
+        <p>Grupo reducido de directores de RRHH compartiendo experiencia real, sin discursos comerciales.</p>
+      </div>
+      <div class="format-item">
+        <span class="material-icons">diversity_3</span>
+        <h4>Entre pares</h4>
+        <p>Nova modera, pero el contenido lo ponéis vosotros: lo que os está funcionando y lo que no.</p>
+      </div>
+      <div class="format-item">
+        <span class="material-icons">wine_bar</span>
+        <h4>Cena informal</h4>
+        <p>Cena y bebidas en la Nova House para seguir la conversación en petit comité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="divider">
+  <div class="wrap">
+    <div class="venue-grid">
+      <div class="venue-copy">
+        <div class="eyebrow">El sitio</div>
+        <h2>La Nova House</h2>
+        <p class="quote">"Donde trabajas importa. Con quién trabajas, importa más."</p>
+
+        <div class="venue-detail">
+          <span class="material-icons">place</span>
+          <div><strong>C/ de Aranjuez, 2, Tetuán, 28039 Madrid</strong><span>A pocos minutos de la estación de metro Cuatro Caminos</span></div>
+        </div>
+        <div class="venue-detail">
+          <span class="material-icons">schedule</span>
+          <div><strong>Miércoles 8 de julio, 19:00h</strong><span>Cena y bebidas incluidas</span></div>
+        </div>
+        <div class="venue-detail">
+          <span class="material-icons">groups_3</span>
+          <div><strong>Aforo limitado</strong><span>Grupo reducido de directores de RRHH, por invitación</span></div>
+        </div>
+      </div>
+
+      <div class="venue-photos">
+        <img src="https://thenovahouse.github.io/IMG_8621.jpg" alt="Espacio de trabajo Nova House">
+        <img src="https://thenovahouse.github.io/IMG_8613.jpg" alt="Lounge Nova House">
+        <img src="https://thenovahouse.github.io/IMG_8612.jpg" alt="Sala de reuniones Nova House">
+        <img src="https://thenovahouse.github.io/IMG_8614.jpg" alt="Zona chill Nova House">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rsvp">
+  <div class="wrap">
+    <div class="cta-box">
+      <h2>¿Te apuntas?</h2>
+      <p>Aforo limitado a un grupo reducido de directores de RRHH. Confirma tu asistencia respondiendo al email de invitación.</p>
+      <a href="mailto:ramon.rodriganez@novatalent.com?subject=Confirmo%20asistencia%20-%20IA%20en%20HR%3A%20hype%20vs.%20impacto" class="btn-primary">Confirmar por email<span class="material-icons">mail</span></a>
+      <p class="cta-note">Miércoles 8 de julio, 19:00h · Nova House, C/ de Aranjuez 2, Madrid</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; width:100%;">
+    <div class="foot-logo"><span class="material-icons">hub</span>Nova</div>
+    <p>Organizado por Nova · Nova House, Madrid</p>
+  </div>
+</footer>
+
+</body>
+</html>
